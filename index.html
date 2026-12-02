@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1113">
+<title>GYMAP – Gym routines with your coach</title>
+<style>
+:root{--bg:#0f1113;--cd:#1a1d20;--in:#23272b;--bd:#2b3035;--tx:#f3f5f6;--mu:#98a1a8;--ac:#00c853;--on:#04210f;--soft:#12301f;--rd:#ff5a5f;--sil:#2a2f33;--ms:#40474c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f3f5f6;--cd:#fff;--in:#eef1f3;--bd:#d9dfe3;--tx:#14181b;--mu:#5c676e;--ac:#00a844;--on:#fff;--soft:#dff5e8;--sil:#d5dbdf;--ms:#b3bcc2;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+.hd{text-align:center;font-weight:800;font-size:24px;padding:22px 12px 14px;border-bottom:1px solid var(--bd);text-shadow:0 0 18px color-mix(in srgb,var(--tx) 40%,transparent)}
+main{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+h1{margin:0;font-size:30px}h2{margin:0 0 8px}p{margin:2px 0;color:var(--mu)}.mu{color:var(--mu)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
+input,select{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:13px;margin:6px 0}
+.btn{width:100%;background:var(--ac);color:var(--on);border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn.red{background:transparent;color:var(--rd);border:1px solid var(--rd)}
+.btn.sm{width:auto;padding:8px 12px;margin:0}.btn.out{width:auto;margin:0;padding:10px 14px}
+.ghost,.rb,.dots{background:var(--cd);border:1px solid var(--bd);border-radius:12px;cursor:pointer;padding:10px 14px}
+.rb{border-radius:50%;width:44px;height:44px;padding:0;font-size:20px;flex:none}
+.ttl{display:flex;gap:12px;align-items:center;margin-bottom:10px}.grow{flex:1;min-width:0}
+.item{display:flex;gap:12px;align-items:center;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0}
+.item[data-a]{cursor:pointer}
+.av{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-weight:800;border:2px solid var(--bd);flex:none}
+.av.big{width:64px;height:64px;border-color:var(--ac)}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--ac);display:grid;place-items:center;flex:none}
+.chev{color:var(--mu);font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.cat{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px}
+.cat svg{height:84px;width:100%}.em{font-size:44px;height:84px;display:grid;place-items:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;border:0;border-radius:14px;padding:8px 16px;color:var(--mu);display:flex;flex-direction:column;align-items:center;font-size:13px;cursor:pointer}
+nav button.on{background:var(--soft);color:var(--ac)}
+.seg{display:flex;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-top:8px}
+.seg button{flex:1;background:none;border:0;border-radius:10px;padding:9px 14px;color:var(--mu);cursor:pointer}.seg button.on{background:var(--in);color:var(--tx)}
+.seg.mid{width:fit-content;margin:12px auto}
+.pgn{display:flex;justify-content:center;align-items:center;gap:20px;text-align:center;margin:20px 0}
+.pgn button{width:52px;height:52px;border-radius:50%;background:var(--cd);border:1px solid var(--bd);font-size:22px;cursor:pointer}.pgn button:disabled{opacity:.35}
+.pb{height:10px;background:var(--bd);border-radius:9px;margin:8px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.ex input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--ac);flex:none}.ex.dn b{text-decoration:line-through;color:var(--mu)}
+.ex a{color:var(--ac);font-size:13px}.x{background:none;border:0;color:var(--rd);font-size:20px;cursor:pointer}
+.bodyw svg{width:100%;max-height:62vh}.cen{text-align:center}.gr{color:var(--ac)}
+.sil{fill:var(--sil)}.ms{fill:var(--ms)}.ms.hl{fill:#ff3b30}.ms.sel{fill:var(--ac)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}.modal.on{display:flex}
+.modal .card{width:100%;max-width:560px;margin:0;border-radius:20px 20px 0 0;max-height:85vh;overflow:auto}
+.modal.c{align-items:center}.modal.c .card{border-radius:20px;margin:16px;max-width:400px}
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}.hero h1{font-size:46px;letter-spacing:3px;color:var(--ac)}
+.err{color:var(--rd);font-size:13px;min-height:18px}
+.pwrow{display:flex;gap:6px;align-items:center}.pwrow input{flex:1;min-width:0}
+.eye{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px 13px;cursor:pointer;min-width:48px}
+.linkbtn{background:none;border:0;color:var(--ac);padding:8px 0;cursor:pointer}
+.memberid{font-size:12px;color:var(--mu);letter-spacing:.5px}
+.grp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.grp-item{display:flex;gap:7px;align-items:center;background:var(--in);padding:9px;border-radius:10px;font-size:13px}
+.grp-item input{width:auto;margin:0}
+.eximg{width:100%;height:125px;object-fit:contain;background:var(--cd);border-radius:10px}
+
+.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:none;cursor:pointer}.tabs .on{background:var(--ac);color:var(--on)}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.ec{background:var(--in);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.ei{position:relative;height:120px;background:var(--cd);display:grid;place-items:center}.ei svg{height:112px}.ei .em{height:112px}.ei img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ec b{font-size:14px;padding:8px 10px 0}.ec .bt{display:flex;gap:6px;padding:8px 10px 10px;align-items:center}.ec .bt a{color:var(--ac);font-size:13px;flex:1}.cam{border:1px solid var(--bd);border-radius:10px;padding:5px 8px;cursor:pointer;font-size:14px}.cen a{color:var(--ac)}.sm{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}details{padding:6px 10px 0;font-size:13px}summary{color:var(--ac);cursor:pointer}details ol{margin:6px 0;padding-left:18px;color:var(--mu)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="modal c" id="au"><div class="card">
+  <div class="tabs"><button id="tl" class="on">Login</button><button id="ts">Sign Up</button></div>
+  <div id="su" style="display:none">
+    <div class="row"><input id="fn" placeholder="First name"><input id="ln" placeholder="Last name"></div>
+    <select id="ro"><option value="member">Member</option><option value="coach">Coach / Admin</option></select>
+    <select id="gm"><option value="">I train on my own (no gym)</option><option>Silver Gym-Shakhipur</option></select>
+    <input id="rc" placeholder="Private recovery code (minimum 4 characters)" autocomplete="off">
+    <p class="mu">Keep this code private. You will need it if you forget your password.</p>
+  </div>
+  <div id="loginFields">
+    <input id="em" placeholder="Username" autocomplete="username" autocapitalize="none">
+    <div class="pwrow"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button type="button" class="eye" data-eye="pw" aria-label="Show password">👁</button></div>
+    <button type="button" class="linkbtn" id="forgotLink">Forgot password?</button>
+  </div>
+  <div id="forgotFields" style="display:none">
+    <p class="mu">Verify your account with your username, Member ID and private recovery code.</p>
+    <input id="fu" placeholder="Username" autocapitalize="none">
+    <input id="fm" placeholder="Member ID (e.g. GYM123ABC)" autocapitalize="characters">
+    <input id="fr" placeholder="Private recovery code">
+    <div class="pwrow"><input id="fnp" type="password" placeholder="New password (4+ characters)"><button type="button" class="eye" data-eye="fnp">👁</button></div>
+  </div>
+  <div class="err" id="er"></div>
+  <div class="row"><button class="btn" id="go">Login</button><button class="btn red" id="cl">Cancel</button></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),td=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GY="Silver Gym-Shakhipur",MAXC=3,mid=()=>"GYM"+Math.random().toString(36).slice(2,8).toUpperCase();
+let S={users:[],routines:[],done:{},me:null,theme:"default",seeded:0,img:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("gymap")||"{}"))}catch(e){}
+if(!S.seeded){["Rahim Uddin","Karim Hasan","Nusrat Jahan","Sabbir Ahmed","Tanvir Rahman","Mim Akter","Sohel Rana"].forEach((n,i)=>S.users.push({id:"d"+i,first:n.split(" ")[0],last:n.split(" ")[1],un:"member"+(i+1),pass:"x",role:"member",gym:GY}));S.seeded=1}
+S.users.forEach(u=>{if(!u.mid)u.mid=mid();if(!u.recovery)u.recovery="";});
+const save=()=>{try{localStorage.setItem("gymap",JSON.stringify(S))}catch(e){}};
+const G={id:"guest",first:"Guest",last:"",role:"guest",gym:"",email:""};
+const ME=()=>S.me==="guest"?G:S.users.find(u=>u.id===S.me);
+let me=null,N={tab:"m",mem:null,rt:null,pg:0,v:"f",sel:null,sh:null,mn:null,ord:0,pt:"d",ss:3,rr:10,pe:"",grp:false,grpSelected:[]};
+const nm=u=>(u.first+" "+u.last).trim(),ini=u=>(u.first[0]+(u.last?u.last[0]:"")).toUpperCase();
+const who=id=>{const u=S.users.find(u=>u.id===id);return u?nm(u):"Me"};
+const own=()=>me.role==="coach"?N.mem:me.id,rts=o=>S.routines.filter(r=>r.owner===o),dn=o=>S.done[o+"|"+td()]||{};
+
+const L=s=>s.split("|");
+const LIB={"Chest":L("Barbell Bench Press|Incline Barbell Press|Decline Bench Press|Dumbbell Bench Press|Incline Dumbbell Press|Dumbbell Fly|Cable Crossover|Pec Deck Machine|Chest Press Machine|Push-Up|Chest Dips|Dumbbell Pullover"),"Back":L("Pull-Up|Chin-Up|Lat Pulldown|Close-Grip Pulldown|Barbell Row|Dumbbell Row|Seated Cable Row|T-Bar Row|Deadlift|Face Pull|Hyperextension|Straight-Arm Pulldown|Barbell Shrug"),"Shoulders":L("Barbell Shoulder Press|Dumbbell Shoulder Press|Arnold Press|Lateral Raise|Front Raise|Rear Delt Fly|Upright Row|Cable Lateral Raise|Machine Shoulder Press|Dumbbell Shrug"),"Triceps":L("Triceps Pushdown|Rope Pushdown|Skull Crusher|Overhead Triceps Extension|Close-Grip Bench Press|Triceps Dips|Bench Dips|Triceps Kickback|Diamond Push-Up"),"Biceps":L("Barbell Curl|Dumbbell Curl|Hammer Curl|Preacher Curl|Concentration Curl|Incline Dumbbell Curl|Cable Curl|EZ Bar Curl|Spider Curl"),"Forearm":L("Wrist Curl|Reverse Wrist Curl|Reverse Curl|Farmer Walk|Plate Pinch|Dead Hang"),"Legs & Hips":L("Barbell Squat|Front Squat|Goblet Squat|Leg Press|Hack Squat|Lunges|Walking Lunges|Bulgarian Split Squat|Leg Extension|Leg Curl|Romanian Deadlift|Hip Thrust|Glute Bridge|Cable Kickback|Hip Abduction Machine|Step-Up"),"ABS":L("Crunch|Sit-Up|Plank|Side Plank|Leg Raise|Hanging Leg Raise|Russian Twist|Bicycle Crunch|Cable Crunch|Mountain Climber|Ab Wheel Rollout"),"Calf":L("Standing Calf Raise|Seated Calf Raise|Donkey Calf Raise|Leg Press Calf Raise|Jump Rope"),"Stretching":L("Hamstring Stretch|Quad Stretch|Chest Stretch|Shoulder Stretch|Triceps Stretch|Hip Flexor Stretch|Cat-Cow|Child’s Pose|Calf Stretch"),"Cardio":L("Treadmill Run|Brisk Walk|Cycling|Elliptical|Rowing Machine|Stair Climber|Burpees|Battle Ropes"),"Warm-Up":L("Jumping Jacks|Arm Circles|High Knees|Butt Kicks|Leg Swings|Torso Twists|Bodyweight Squat|Inchworm")};
+const CATS=Object.keys(LIB),EM={"Stretching":"🧘","Cardio":"🏃","Warm-Up":"🤸"};
+// [name, category, cx, cy, rx, ry, mirrored]
+const M={f:[["Deltoids","Shoulders",66,80,13,11,1],["Pectorals","Chest",87,95,15,12,1],["Biceps","Biceps",55,118,8,17,1],["Forearms","Forearm",51,152,7,19,1],["Abs","ABS",100,132,13,28,0],["Quadriceps","Legs & Hips",85,225,14,40,1],["Calves","Calf",84,305,9,28,1]],
+b:[["Deltoids","Shoulders",66,80,13,11,1],["Trapezius","Back",100,88,20,17,0],["Lats","Back",83,128,13,22,1],["Triceps","Triceps",55,118,8,17,1],["Forearms","Forearm",51,152,7,19,1],["Glutes","Legs & Hips",88,190,15,15,1],["Hamstrings","Legs & Hips",85,240,14,32,1],["Calves","Calf",84,305,9,28,1]]};
+
+function body(v,hl,sel,th){
+  let s=`<svg viewBox="0 0 200 350"><circle cx="100" cy="34" r="15" class="sil"/><rect x="90" y="46" width="20" height="22" class="sil"/><rect x="68" y="62" width="64" height="112" rx="14" class="sil"/><rect x="44" y="68" width="18" height="112" rx="9" class="sil"/><rect x="138" y="68" width="18" height="112" rx="9" class="sil"/><rect x="70" y="168" width="28" height="172" rx="13" class="sil"/><rect x="102" y="168" width="28" height="172" rx="13" class="sil"/>`;
+  M[v].forEach((m,i)=>(m[6]?[m[2],200-m[2]]:[m[2]]).forEach(x=>s+=`<ellipse ${th?"":`data-m="${v}${i}"`} cx="${x}" cy="${m[3]}" rx="${m[4]}" ry="${m[5]}" class="ms ${hl===m[1]?"hl":""} ${sel===v+i?"sel":""}"/>`));
+  return s+"</svg>";
+}
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+let DB={};
+let BASE="";
+const imgsrc=n=>(S.img&&S.img[n])||(DB[n]&&DB[n].img?BASE+DB[n].img:"images/"+slug(n)+".jpg");
+const eimg=(n,k)=>`<div class="ei">${thumb(k)}<img alt="" loading="lazy" src="${imgsrc(n)}"></div>`;
+const st=n=>DB[n]&&DB[n].st.length?`<details><summary>Instructions</summary><ol>${DB[n].st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>`:"";
+const meta=n=>{const x=DB[n];if(!x)return "";const m=(x.primary||[]).join(", ").replaceAll("_"," ");return `<p style="padding:4px 10px;font-size:12px;color:var(--mu)">${m?`Target: ${esc(m)}`:""}${x.difficulty?` · ${esc(x.difficulty)}`:""}</p>`};
+const PM={pectoralis_major:"Chest",latissimus_dorsi:"Back",trapezius:"Back",rhomboids:"Back",erector_spinae:"Back",infraspinatus_teres_minor:"Back",quadratus_lumborum:"Back",anterior_deltoid:"Shoulders",lateral_deltoid:"Shoulders",posterior_deltoid:"Shoulders",triceps_brachii:"Triceps",biceps_brachii:"Biceps",brachialis:"Biceps",forearm_flexors:"Forearm",forearm_extensors:"Forearm",brachioradialis:"Forearm",quadriceps:"Legs & Hips",hamstrings:"Legs & Hips",gluteus_maximus:"Legs & Hips",gluteus_medius:"Legs & Hips",hip_flexors:"Legs & Hips",adductors:"Legs & Hips",abductors:"Legs & Hips",rectus_abdominis:"ABS",obliques:"ABS",transverse_abdominis:"ABS",gastrocnemius:"Calf",soleus:"Calf",tibialis_anterior:"Calf"},BP={chest:"Chest",back:"Back",shoulders:"Shoulders",core:"ABS",upper_legs:"Legs & Hips",lower_legs:"Calf",lower_arms:"Forearm"};
+const catOf=x=>{if(x.category==="stretching")return ["Stretching"];if((x.tags||[]).includes("warm_up"))return ["Warm-Up"];if(x.category==="cardio")return ["Cardio"];const p=x.primary_muscles||[];const cats=[...new Set(p.map(k=>PM[k]).filter(Boolean))];if(!cats.length&&BP[x.body_part])cats.push(BP[x.body_part]);return cats};
+const thumb=k=>EM[k]?`<div class="em">${EM[k]}</div>`:body(["Back","Triceps","Calf"].includes(k)?"b":"f",k,null,1);
+
+function vMembers(){
+  const ms=S.users.filter(u=>u.role==="member"&&u.gym===me.gym),pages=Math.max(1,Math.ceil(ms.length/5)),pg=Math.min(N.pg,pages-1);
+  let h=`<h1>My Gym Members</h1><p>Select a member to manage their routines.</p>`;
+  ms.slice(pg*5,pg*5+5).forEach(u=>{const d=dn(u.id),st=Object.values(d).some(Boolean);
+    h+=`<div class="item" data-a="mem" data-v="${u.id}"><div class="av">${esc(ini(u))}</div><div class="grow"><b>${esc(nm(u))}</b><p>${rts(u.id).length} routines · ${st?"started today":"none started today"}</p><small class="memberid">${esc(u.mid||"")}</small></div><span class="chev">›</span></div>`});
+  if(!ms.length)h+=`<p>No members in your gym yet.</p>`;
+  return h+`<div class="pgn"><button data-a="pg" data-v="-1" ${pg<1?"disabled":""}>‹</button><div>Page ${pg+1} / ${pages}<br><small class="mu">${ms.length?pg*5+1:0}–${Math.min(ms.length,pg*5+5)} of ${ms.length}</small></div><button data-a="pg" data-v="1" ${pg>=pages-1?"disabled":""}>›</button></div><div class="card"><b>Add a new member</b><div class="row"><input id="am1" placeholder="First name"><input id="am2" placeholder="Last name"></div><input id="am3" placeholder="Username (for login)" autocapitalize="none"><input id="am4" placeholder="Password (4+ characters)"><button class="btn" data-a="am">+ Add member</button><div class="err">${N.pe}</div></div>`;
+}
+function vRoutines(){
+  const c=me.role==="coach",o=own(),rs=rts(o),d=dn(o);
+  let h=`<div class="ttl">${c?`<button class="rb" data-a="bk">←</button>`:""}<div class="grow"><h1>${c?esc(who(o)):"My Routines"}</h1><p>${rs.length} routines</p></div></div>`;
+  if(!c){const ids=rs.flatMap(r=>r.ex.map(e=>e.id)),n=ids.filter(i=>d[i]).length,p=ids.length?Math.round(n/ids.length*100):0;
+    h+=`<div class="card"><b>Today’s progress</b><div class="pb"><i style="width:${p}%"></i></div><span class="mu">${n}/${ids.length} done · ${p}%</span></div>`}
+  if(c)h+=`<div class="card"><label class="mu">New routine for this member</label><input id="nr" placeholder="e.g. Push Day, Leg Day, Full Body"><button class="btn" data-a="cr">+ Create</button></div>`;
+  if(!c&&!rs.length)h+=`<div class="card"><h2>No exercises assigned yet</h2><p>Your coach has not assigned a workout routine to you yet.</p></div>`;
+  rs.forEach(r=>{const k=r.ex.length,cs=[...new Set(r.ex.map(e=>e.c))].join(", ");
+    h+=`<div class="item"><div class="ic">☰</div><div class="grow" data-a="rt" data-v="${r.id}" style="cursor:pointer"><b>${esc(r.t)}</b><p>${k?k+" exercise"+(k>1?"s":"")+" · "+esc(cs):"0 exercises · empty — tap to add exercises"}</p></div><span class="chev">›</span><button class="dots" data-a="mn" data-v="${r.id}">···</button></div>`+(N.mn===r.id?`<button class="btn red" data-a="dr" data-v="${r.id}">Delete “${esc(r.t)}”</button>`:"")});
+  return h;
+}
+function vRoutine(){
+  const c=me.role==="coach",o=own(),r=S.routines.find(x=>x.id===N.rt),d=dn(o);
+  if(!r)return `<p>Routine not found.</p>`;
+  let h=`<div class="ttl"><button class="rb" data-a="bk">←</button><div class="grow"><h1>${esc(r.t)}</h1><p>${esc(who(o))} · ${r.ex.length} exercises</p></div>${c?`<button class="ghost" data-a="grp">⇧ Group assign</button><button class="ghost" data-a="ord">⇅ Order</button>`:""}</div>`;
+  if(c)h+=`<p class="mu">Choose a category to add exercises, or assign this routine to multiple members.</p><div class="grid">`+CATS.map(k=>`<button class="cat" data-a="cat" data-v="${k}">${thumb(k)}<span>${k}</span></button>`).join("")+`</div>`;
+  if(c&&N.grp){
+    const others=S.users.filter(u=>u.role==="member"&&u.gym===me.gym&&u.id!==o);
+    h+=`<div class="card"><h2>Assign this routine to multiple members</h2><p>Select members who should receive a copy of “${esc(r.t)}”.</p><div class="grp-list">${others.map(u=>`<label class="grp-item"><input type="checkbox" data-group-member="${u.id}" ${N.grpSelected.includes(u.id)?"checked":""}><span>${esc(nm(u))}<br><small class="memberid">${esc(u.mid||"")}</small></span></label>`).join("")}</div>${!others.length?`<p>No other members in this gym.</p>`:""}<button class="btn" data-a="grpgo" ${!others.length?"disabled":""}>Assign routine to selected members</button><button class="btn red" data-a="grpcancel">Cancel</button></div>`;
+  }
+  if(!r.ex.length&&!c)h+=`<div class="card"><p>No exercises in this routine yet. Contact your coach.</p></div>`;
+  r.ex.forEach((e,i)=>h+=`<div class="item ex ${d[e.id]?"dn":""}">${c?"":`<input type="checkbox" data-a="ck" data-v="${e.id}" ${d[e.id]?"checked":""}>`}<img class="sm" alt="" loading="lazy" src="${imgsrc(e.n)}"><div class="grow"><b>${esc(e.n)}</b><p>${esc(e.c)} · ${e.s} × ${e.p}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+" exercise")}">▶ Demo</a></div>${c?(N.ord?`<button class="dots" data-a="up" data-v="${i}">▲</button><button class="dots" data-a="dw" data-v="${i}">▼</button>`:`<button class="x" data-a="de" data-v="${e.id}">✕</button>`):""}</div>`);
+  return h;
+}
+function sheet(){
+  if(!N.sh)return "";
+  return `<div class="modal on"><div class="card"><div class="ttl"><h2 class="grow">${N.sh} <small class="mu">· ${LIB[N.sh].length} exercises</small></h2><button class="rb" data-a="sx">✕</button></div>
+  <div class="row"><input id="ss" type="number" min="1" value="${N.ss}" placeholder="Sets"><input id="rr" type="number" min="1" value="${N.rr}" placeholder="Reps"></div>
+  <div class="cg">${LIB[N.sh].map(n=>`<div class="ec">${eimg(n,N.sh)}<b>${esc(n)}</b>${meta(n)}${st(n)}<div class="bt"><button class="btn sm" style="flex:1" data-a="add" data-v="${n}">${(S.routines.find(x=>x.id===N.rt)||{ex:[]}).ex.some(e=>e.n===n)?"✓ Added":"+ Add"}</button><label class="cam">📷<input type="file" accept="image/*" data-up="${esc(n)}" hidden></label></div></div>`).join("")}</div>
+  <div class="row"><input id="cn" placeholder="Custom exercise name"><button class="btn sm" data-a="addc" style="flex:none">+ Add</button></div></div></div>`;
+}
+function vInfo(){
+  if(me.role!=="coach"){
+    const assigned=rts(me.id).flatMap(r=>r.ex.map(e=>({...e,routine:r.t})));
+    return `<div class="ttl"><button class="rb" data-a="home">←</button><h1 class="grow">My Assigned Exercises</h1></div><p>Your coach-assigned exercises only.</p><div class="cg">${assigned.map(e=>`<div class="ec">${eimg(e.n,e.c)}<b>${esc(e.n)}</b><p style="padding:4px 10px">${esc(e.routine)} · ${esc(e.c)}</p>${st(e.n)}</div>`).join("")}</div>${assigned.length?"":`<div class="card"><p>Your coach has not assigned any exercises yet.</p></div>`}`;
+  }
+  const m=N.sel?M[N.sel[0]][+N.sel.slice(1)]:null;
+  return `<div class="ttl"><button class="rb" data-a="home">←</button><h1 class="grow">Body Parts</h1><div class="seg" style="margin:0"><button class="${N.v==="f"?"on":""}" data-a="v" data-v="f">Front</button><button class="${N.v==="b"?"on":""}" data-a="v" data-v="b">Back</button></div></div><div class="bodyw">${body(N.v,null,N.sel)}</div><p class="cen">${m?`<b class="gr">${m[0]}</b> · ${m[1]}`:"☝ Tap a muscle to see its name"}</p>${m?`<h2>${m[1]} exercises</h2><div class="cg">${LIB[m[1]].map(n=>`<div class="ec">${eimg(n,m[1])}<b>${esc(n)}</b>${meta(n)}${st(n)}<div class="bt"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+" exercise")}">▶ Demo</a></div></div>`).join("")}</div>`:""}`;
+}
+function vProf(){
+  const g=me.role==="guest";
+  return `<div class="ttl"><div class="av big">${esc(ini(me))}</div><div class="grow"><h1 style="font-size:26px">${esc(nm(me))}</h1><p>${me.role==="coach"?"Coach":g?"Guest":"Member"}</p></div><button class="btn red out" data-a="out">⎋ Logout</button></div>
+  <div class="card"><b>Appearance</b><p>Default follows your phone or computer</p><div class="seg">${["default","light","dark"].map(t=>`<button class="${S.theme===t?"on":""}" data-a="th" data-v="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div>`+
+  (g?"":`<div class="seg mid"><button class="${N.pt==="d"?"on":""}" data-a="pt" data-v="d">My Details</button><button class="${N.pt==="p"?"on":""}" data-a="pt" data-v="p">Password</button></div><div class="card">`+
+  (N.pt==="d"?`<h2>Update Information</h2><div class="row"><div><label class="mu">First name</label><input id="pf" value="${esc(me.first)}"></div><div><label class="mu">Last name</label><input id="pl" value="${esc(me.last)}"></div></div><label class="mu">Username (read only)</label><input value="${esc(me.un||me.email||"")}" disabled><label class="mu">Your Member ID (keep this)</label><input value="${esc(me.mid||"")}" disabled><label class="mu">Set/update private recovery code</label><input id="prc" placeholder="At least 4 characters" autocomplete="off"><button class="btn" data-a="sp">Save Changes</button>`:`<h2>Change Password</h2><div class="pwrow"><input id="op" type="password" placeholder="Current password"><button type="button" class="eye" data-eye="op">👁</button></div><div class="pwrow"><input id="np" type="password" placeholder="New password (4+ characters)"><button type="button" class="eye" data-eye="np">👁</button></div><button class="btn" data-a="sw">Update Password</button>`)+`<div class="err">${N.pe}</div></div>`);
+}
+function theme(){document.documentElement.dataset.theme=S.theme==="default"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):S.theme}
+function render(){
+  theme();me=ME();const a=$("#app"),sc=($("#app .modal .card")||{}).scrollTop||0;
+  if(!me){a.innerHTML=`<main><div class="hero"><h1>GYMAP</h1><p><i>“A smart routine leads to a perfect body”</i></p><button class="btn" data-a="gs">Continue without an account</button><div class="row"><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="al">Login</button><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="as">Sign Up</button></div></div></main>`;return}
+  if(N.rt&&!S.routines.some(x=>x.id===N.rt))N.rt=null;
+  const v=N.tab==="i"?vInfo():N.tab==="p"?vProf():me.role==="coach"&&!N.mem?vMembers():N.rt?vRoutine():vRoutines();
+  const T=[["m",me.role==="coach"?"Management":"My Routines","👥"],["i",me.role==="coach"?"Exercise Library":"My Exercises","🏋️"],["p","Profile","👤"]];
+  a.innerHTML=`<div class="hd">${esc(me.gym||"GYMAP")}</div><main>${v}<p class="cen"><small>Exercise data by <a href="https://repdb.co" target="_blank" rel="noopener">RepDB (repdb.co)</a></small></p></main><nav>${T.map(t=>`<button class="${N.tab===t[0]?"on":""}" data-a="tab" data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join("")}</nav>${sheet()}`;const c2=$("#app .modal .card");if(c2)c2.scrollTop=sc;
+}
+document.addEventListener("click",e=>{
+  const eye=e.target.closest("[data-eye]");
+  if(eye){const el=$("#"+eye.dataset.eye);if(el){el.type=el.type==="password"?"text":"password";eye.textContent=el.type==="password"?"👁":"🙈";}return;}
+  const t=e.target.closest("[data-a],[data-m]");if(!t)return;
+  me=ME();N.pe="";
+  if(t.dataset.m){N.sel=t.dataset.m;return render()}
+  const a=t.dataset.a,v=t.dataset.v,o=me&&own(),R=()=>S.routines.find(x=>x.id===N.rt);
+  switch(a){
+    case "al":return auth("l");
+    case "as":return auth("s");
+    case "gs":S.me="guest";save();break;
+    case "tab":N.tab=v;N.sel=null;break;
+    case "home":N.tab="m";break;
+    case "mem":N.mem=v;N.rt=null;break;
+    case "rt":N.rt=v;N.ord=0;N.mn=null;break;
+    case "bk":if(N.rt)N.rt=null;else N.mem=null;N.ord=0;N.mn=null;break;
+    case "pg":N.pg=Math.max(0,N.pg+(+v));break;
+    case "mn":N.mn=N.mn===v?null:v;break;
+    case "dr":S.routines=S.routines.filter(x=>x.id!==v);N.mn=null;save();break;
+    case "cr":{if(me.role!=="coach")return;const s=$("#nr").value.trim();if(!s||!o)return;S.routines.push({id:uid(),owner:o,t:s,ex:[]});save();break}
+    case "ord":N.ord=!N.ord;break;
+    case "cat":if(me.role!=="coach")return;N.sh=v;break;
+    case "sx":N.sh=null;break;
+    case "grp":N.grp=true;N.grpSelected=[];break;
+    case "grpcancel":N.grp=false;N.grpSelected=[];break;
+    case "grpgo":{
+      const src=R(),ids=[...new Set(N.grpSelected)];
+      ids.forEach(id=>{const u=S.users.find(x=>x.id===id);if(!u||u.role!=="member"||u.gym!==me.gym)return;S.routines.push({id:uid(),owner:id,t:src.t,ex:src.ex.map(e=>({...e,id:uid()}))});});
+      save();N.grp=false;N.grpSelected=[];N.pe="Routine copied to selected members.";break;
+    }
+    case "add":case "addc":{if(me.role!=="coach")return;const n=a==="add"?v:$("#cn").value.trim();if(!n)return;N.ss=+$("#ss").value||3;N.rr=+$("#rr").value||10;R().ex.push({id:uid(),n,c:N.sh,s:N.ss,p:N.rr});save();break}
+    case "de":R().ex=R().ex.filter(x=>x.id!==v);save();break;
+    case "up":case "dw":{const x=R().ex,i=+v,j=a==="up"?i-1:i+1;if(j<0||j>=x.length)return;[x[i],x[j]]=[x[j],x[i]];save();break}
+    case "ck":{const k=o+"|"+td();S.done[k]=S.done[k]||{};S.done[k][v]=t.checked;save();break}
+    case "v":N.v=v;N.sel=null;break;
+    case "th":S.theme=v;save();break;
+    case "pt":N.pt=v;break;
+    case "sp":{me.first=$("#pf").value.trim()||me.first;me.last=$("#pl").value.trim();const rc=$("#prc")&&$("#prc").value.trim();if(rc){if(rc.length<4){N.pe="Recovery code must be at least 4 characters.";break;}me.recovery=rc;}save();if(rc)N.pe="Profile and recovery code updated ✓";break;}
+    case "sw":{const op=$("#op").value,np=$("#np").value;if(op!==me.pass)N.pe="Current password is wrong.";else if(np.length<4)N.pe="New password must be 4+ characters.";else{me.pass=np;N.pe="Password updated ✓";save()}break}
+    case "am":{const f=$("#am1").value.trim(),l=$("#am2").value.trim(),em=$("#am3").value.trim().toLowerCase(),p=$("#am4").value;if(!f||!/^[a-z0-9._]{3,20}$/.test(em)||p.length<4)N.pe="Enter first name, a username (3–20 lowercase letters, numbers, . or _) and a 4+ character password.";else if(S.users.some(u=>(u.un||u.email)===em))N.pe="Username already taken.";else{S.users.push({id:uid(),first:f,last:l,un:em,pass:p,role:"member",gym:me.gym});save();N.pe="Member added ✓"}break}
+    case "out":S.me=null;N.mem=N.rt=null;N.tab="m";save();break;
+  }
+  render();
+});
+document.addEventListener("change",e=>{
+  if(e.target.matches("[data-group-member]")){const id=e.target.dataset.groupMember;if(e.target.checked){if(!N.grpSelected.includes(id))N.grpSelected.push(id)}else N.grpSelected=N.grpSelected.filter(x=>x!==id);return;}
+  const f=e.target.files&&e.target.files[0],n=e.target.dataset&&e.target.dataset.up;if(!f||!n)return;const fr=new FileReader;fr.onload=()=>{const im=new Image;im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,400/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.img[n]=c.toDataURL("image/jpeg",.7);save();render()};im.src=fr.result};fr.readAsDataURL(f)});
+document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
+let am="l";
+function auth(m){am=m;$("#ro").options[1].disabled=S.users.filter(u=>u.role==="coach").length>=MAXC;$("#au").classList.add("on");$("#er").textContent="";$("#su").style.display=m==="s"?"block":"none";$("#loginFields").style.display=m==="f"?"none":"block";$("#forgotFields").style.display=m==="f"?"block":"none";$("#tl").className=m==="l"?"on":"";$("#ts").className=m==="s"?"on":"";$("#go").textContent=m==="l"?"Login":m==="s"?"Sign Up":"Reset Password";}
+$("#tl").onclick=()=>auth("l");$("#ts").onclick=()=>auth("s");$("#forgotLink").onclick=()=>auth("f");$("#cl").onclick=()=>$("#au").classList.remove("on");
+$("#go").onclick=()=>{
+  const em=$("#em").value.trim().toLowerCase(),p=$("#pw").value,er=$("#er");
+  if(am==="f"){
+    const un=$("#fu").value.trim().toLowerCase(),memberId=$("#fm").value.trim().toUpperCase(),recovery=$("#fr").value.trim(),np=$("#fnp").value;
+    const user=S.users.find(u=>(u.un||u.email)===un&&u.mid===memberId&&u.recovery&&u.recovery===recovery);
+    if(!user)return er.textContent="Account verification failed. Check username, Member ID and recovery code.";
+    if(np.length<4)return er.textContent="New password must be at least 4 characters.";
+    user.pass=np;save();auth("l");$("#em").value=un;er.textContent="Password reset successful. Please log in with your new password.";return;
+  }
+  if(am==="s"){
+    const f=$("#fn").value.trim(),l=$("#ln").value.trim();
+    if(!f||!/^[a-z0-9._]{3,20}$/.test(em)||p.length<4||$("#rc").value.trim().length<4)return er.textContent="Enter first name, a valid username, a 4+ character password and a recovery code (4+ characters).";
+    if($("#ro").value==="coach"&&S.users.filter(u=>u.role==="coach").length>=MAXC)return er.textContent="Coach limit reached ("+MAXC+" coaches max).";
+    if(S.users.some(u=>(u.un||u.email)===em))return er.textContent="Username already taken.";
+    S.users.push({id:uid(),mid:mid(),recovery:$("#rc").value.trim(),first:f,last:l,un:em,pass:p,role:$("#ro").value,gym:$("#gm").value});
+  }
+  const u=S.users.find(u=>(u.un||u.email)===em&&u.pass===p);
+  if(!u)return er.textContent="Wrong username or password.";
+  S.me=u.id;N.tab="m";N.mem=N.rt=null;save();$("#au").classList.remove("on");render();
+};
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",theme)}catch(e){}
+const ld=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());
+ld("exercises.json").catch(()=>(BASE="https://exercise-dataset.com/",ld(BASE+"exercises.json"))).then(d=>{const nl={};CATS.forEach(c=>nl[c]=[]);d.exercises.forEach(x=>{const cats=catOf(x);if(!cats||!cats.length)return;const f=x.images&&x.images.flat;DB[x.name_en]={img:f&&(f.peak||f.main||f.start),st:x.instructions_en||[],tips:x.tips_en||[],primary:x.primary_muscles||[],secondary:x.secondary_muscles||[],equipment:x.equipment||x.equipment_required||"",difficulty:x.difficulty||"",description:x.description_en||""};cats.forEach(c=>{if(nl[c]&&!nl[c].includes(x.name_en))nl[c].push(x.name_en)});});CATS.forEach(c=>{if(nl[c].length)LIB[c]=nl[c]});render()}).catch(()=>{});
+render();
+</script>
+</body>
+</html>
