@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1113">
+<meta name="theme-color" content="#0c0e11">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <title>GYMAP – Gym routines with your coach</title>
 <style>
 :root{--bg:#0f1113;--cd:#1a1d20;--in:#23272b;--bd:#2b3035;--tx:#f3f5f6;--mu:#98a1a8;--ac:#00c853;--on:#04210f;--soft:#12301f;--rd:#ff5a5f;--sil:#2a2f33;--ms:#40474c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,6 +14,12 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input,select{font:inherit;color:inherit}
 .hd{text-align:center;font-weight:800;font-size:24px;padding:22px 12px 14px;border-bottom:1px solid var(--bd);text-shadow:0 0 18px color-mix(in srgb,var(--tx) 40%,transparent)}
+.tb{display:flex;align-items:center;gap:10px;background:var(--soft);border-bottom:1px solid var(--bd);padding:6px 10px;font-size:13px;position:sticky;top:0;z-index:5}
+.mq{flex:1;overflow:hidden;white-space:nowrap;min-width:0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite;font-weight:600;color:var(--ac)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.ck{flex:none;text-align:right;line-height:1.2;font-size:11px;color:var(--mu)}.ck b{display:block;font-size:13px;color:var(--tx)}
+.slogan{text-align:center;margin:10px 0 0}.slogan mark{background:var(--ac);color:var(--on);font-weight:800;padding:3px 12px;border-radius:999px;font-size:14px}
 main{max-width:560px;margin:0 auto;padding:16px 16px 110px}
 h1{margin:0;font-size:30px}h2{margin:0 0 8px}p{margin:2px 0;color:var(--mu)}.mu{color:var(--mu)}
 .card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
@@ -61,16 +69,67 @@ nav button.on{background:var(--soft);color:var(--ac)}
 
 .tabs{display:flex;gap:6px}.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:none;cursor:pointer}.tabs .on{background:var(--ac);color:var(--on)}
 .cg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.ec{background:var(--in);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.ei{position:relative;height:120px;background:var(--cd);display:grid;place-items:center}.ei svg{height:112px}.ei .em{height:112px}.ei img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ec b{font-size:14px;padding:8px 10px 0}.ec .bt{display:flex;gap:6px;padding:8px 10px 10px;align-items:center}.ec .bt a{color:var(--ac);font-size:13px;flex:1}.cam{border:1px solid var(--bd);border-radius:10px;padding:5px 8px;cursor:pointer;font-size:14px}.cen a{color:var(--ac)}.sm{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}details{padding:6px 10px 0;font-size:13px}summary{color:var(--ac);cursor:pointer}details ol{margin:6px 0;padding-left:18px;color:var(--mu)}
+
+/* ===== Premium theme: graphite + silver + champagne gold ===== */
+:root{--bg:#0c0e11;--cd:#15181c;--in:#1d2127;--bd:#2a3037;--tx:#eef1f4;--mu:#9aa4ae;--ac:#d6b46a;--on:#1a1406;--soft:#231e12;--rd:#ff6b6b;--gold2:#f1dba0;--fh:"Barlow Condensed","Hind Siliguri",system-ui,sans-serif}
+:root[data-theme="light"]{--bg:#eef0f3;--cd:#fff;--in:#e7eaee;--bd:#d2d8de;--tx:#12161a;--mu:#56606a;--ac:#8a6a22;--on:#fff;--soft:#f3ead5;--gold2:#c9a352}
+body{font:16px/1.5 Manrope,"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg) radial-gradient(900px 420px at 50% -160px,color-mix(in srgb,var(--ac) 14%,transparent),transparent) no-repeat}
+h1,h2,.hd,.hero h1{font-family:var(--fh)}
+h1{font-weight:700;letter-spacing:.02em}
+.hd{font-size:30px;font-weight:800;letter-spacing:.06em;text-transform:none;background:linear-gradient(180deg,var(--tx) 30%,var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;border-bottom:0;padding:20px 12px 4px}
+.hero h1{font-size:76px;font-weight:800;letter-spacing:.14em;background:linear-gradient(180deg,var(--gold2),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:30ch;margin:0 auto;color:var(--mu)}
+.tb{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd))}
+.mq span{font-family:"Hind Siliguri",Manrope,sans-serif;color:var(--ac)}
+.slogan mark{background:linear-gradient(180deg,var(--gold2),var(--ac));color:var(--on);font-family:var(--fh);font-size:17px;letter-spacing:.08em;padding:3px 16px;box-shadow:0 6px 18px -8px var(--ac)}
+.card{border-radius:20px;background:linear-gradient(180deg,var(--cd),color-mix(in srgb,var(--cd) 90%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 32px -22px rgba(0,0,0,.7)}
+:root[data-theme="light"] .card{background:var(--cd);box-shadow:0 1px 2px rgba(20,30,40,.06),0 14px 30px -22px rgba(20,30,40,.35)}
+.item{border-radius:16px;transition:border-color .2s,transform .2s}.item:active{transform:scale(.99)}
+.item:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.btn:not(.red){background:linear-gradient(180deg,var(--gold2),var(--ac));box-shadow:0 8px 20px -10px var(--ac);letter-spacing:.02em}
+.btn.red{border-radius:12px}
+.av{border:2px solid color-mix(in srgb,var(--ac) 60%,var(--bd));font-family:var(--fh);font-size:20px}
+.pb{height:8px}.pb i{background:linear-gradient(90deg,var(--ac),var(--gold2))}
+nav{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd))}
+nav button.on{background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent)}
+.seg button.on{background:var(--soft);color:var(--ac)}
+input,select,textarea{border-radius:12px;transition:box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 0 0 2px var(--ac)}
+button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--ac)}
+.modal .card{border-radius:22px}
+@media (prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:0}.mq{text-overflow:ellipsis}.item{transition:none}}
+@media (max-width:380px){.hero h1{font-size:60px}}
+
+/* ===== Hero photo + packages ===== */
+.hero{background:linear-gradient(180deg,rgba(8,9,11,.45),rgba(8,9,11,.9)),#0c0e11 url(photos/hero.jpg) center 15%/cover;border-radius:26px;padding:28px 18px;margin-top:12px;min-height:80vh;color:#f3f5f6;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.hero p{color:#d3d9de}
+.hero .btn.red{color:#f3f5f6!important;border-color:rgba(255,255,255,.4)!important;background:rgba(0,0,0,.25)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.gal img{width:100%;height:210px;object-fit:cover;border-radius:18px;border:1px solid var(--bd)}
+.gal img:first-child{object-position:center 12%}
+.pk h2{margin:0 0 2px;font-size:24px}
+.pk .tot{font-family:var(--fh);font-size:44px;font-weight:800;color:var(--ac);line-height:1.1;margin:4px 0 8px}
+.pk .ln{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:14px;padding:6px 0;border-top:1px dashed var(--bd)}
+.pk .ln b{color:var(--tx)}
+textarea{width:100%;min-height:110px;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;margin:6px 0}
+nav button{padding:8px 10px;font-size:12px}
+.pk{position:relative}.pk .tag{position:absolute;top:14px;right:14px;background:linear-gradient(180deg,var(--gold2),var(--ac));color:var(--on);font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
+.pk .tot s{font-size:22px;font-weight:600;color:var(--mu);margin-right:6px;text-decoration-thickness:2px}
+.ms{fill:rgba(255,255,255,.01);cursor:pointer}.ms.hl{fill:rgba(255,59,48,.55)}.ms.sel{fill:rgba(214,180,106,.5);stroke:var(--ac);stroke-width:2;vector-effect:non-scaling-stroke}
+.bodyw svg{border-radius:22px;border:1px solid var(--bd)}.cat svg{border-radius:10px}
+a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 </style>
 </head>
 <body>
+<div class="tb"><div class="mq"><span>বাংলাদেশের সবচেয়ে আপডেট অ্যাপস, যেখানে সকল ব্যায়াম একসাথে।</span></div><div class="ck" id="ck"></div></div>
 <div id="app"></div>
 
 <div class="modal c" id="au"><div class="card">
   <div class="tabs"><button id="tl" class="on">Login</button><button id="ts">Sign Up</button></div>
   <div id="su" style="display:none">
     <div class="row"><input id="fn" placeholder="First name"><input id="ln" placeholder="Last name"></div>
-    <select id="ro"><option value="member">Member</option><option value="coach">Coach / Admin</option></select>
+    <select id="ro" style="display:none"><option value="member">Member</option><option value="coach">Coach / Admin</option></select>
     <select id="gm"><option value="">I train on my own (no gym)</option><option>Silver Gym-Shakhipur</option></select>
     <input id="rc" placeholder="Private recovery code (minimum 4 characters)" autocomplete="off">
     <p class="mu">Keep this code private. You will need it if you forget your password.</p>
@@ -98,6 +157,8 @@ const GY="Silver Gym-Shakhipur",MAXC=3,mid=()=>"GYM"+Math.random().toString(36).
 let S={users:[],routines:[],done:{},me:null,theme:"default",seeded:0,img:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("gymap")||"{}"))}catch(e){}
 if(!S.seeded){["Rahim Uddin","Karim Hasan","Nusrat Jahan","Sabbir Ahmed","Tanvir Rahman","Mim Akter","Sohel Rana"].forEach((n,i)=>S.users.push({id:"d"+i,first:n.split(" ")[0],last:n.split(" ")[1],un:"member"+(i+1),pass:"x",role:"member",gym:GY}));S.seeded=1}
+const OWNER_UN="mdjoygazi204",OWNER_H="104f6ec1c362560a4165c13ba4d545a1:a8d78cae2227e826116d4f224d58b6e04dadb7a1995b5563880439c7800f46b7";/* OWNER_H = "salt:hash" — hash.html দিয়ে বানান */
+S.users=S.users.filter(u=>u.role!=="coach"||u.id==="owner");
 S.users.forEach(u=>{if(!u.mid)u.mid=mid();if(!u.recovery)u.recovery="";});
 const save=()=>{try{localStorage.setItem("gymap",JSON.stringify(S))}catch(e){}};
 const G={id:"guest",first:"Guest",last:"",role:"guest",gym:"",email:""};
@@ -111,13 +172,42 @@ const L=s=>s.split("|");
 const LIB={"Chest":L("Barbell Bench Press|Incline Barbell Press|Decline Bench Press|Dumbbell Bench Press|Incline Dumbbell Press|Dumbbell Fly|Cable Crossover|Pec Deck Machine|Chest Press Machine|Push-Up|Chest Dips|Dumbbell Pullover"),"Back":L("Pull-Up|Chin-Up|Lat Pulldown|Close-Grip Pulldown|Barbell Row|Dumbbell Row|Seated Cable Row|T-Bar Row|Deadlift|Face Pull|Hyperextension|Straight-Arm Pulldown|Barbell Shrug"),"Shoulders":L("Barbell Shoulder Press|Dumbbell Shoulder Press|Arnold Press|Lateral Raise|Front Raise|Rear Delt Fly|Upright Row|Cable Lateral Raise|Machine Shoulder Press|Dumbbell Shrug"),"Triceps":L("Triceps Pushdown|Rope Pushdown|Skull Crusher|Overhead Triceps Extension|Close-Grip Bench Press|Triceps Dips|Bench Dips|Triceps Kickback|Diamond Push-Up"),"Biceps":L("Barbell Curl|Dumbbell Curl|Hammer Curl|Preacher Curl|Concentration Curl|Incline Dumbbell Curl|Cable Curl|EZ Bar Curl|Spider Curl"),"Forearm":L("Wrist Curl|Reverse Wrist Curl|Reverse Curl|Farmer Walk|Plate Pinch|Dead Hang"),"Legs & Hips":L("Barbell Squat|Front Squat|Goblet Squat|Leg Press|Hack Squat|Lunges|Walking Lunges|Bulgarian Split Squat|Leg Extension|Leg Curl|Romanian Deadlift|Hip Thrust|Glute Bridge|Cable Kickback|Hip Abduction Machine|Step-Up"),"ABS":L("Crunch|Sit-Up|Plank|Side Plank|Leg Raise|Hanging Leg Raise|Russian Twist|Bicycle Crunch|Cable Crunch|Mountain Climber|Ab Wheel Rollout"),"Calf":L("Standing Calf Raise|Seated Calf Raise|Donkey Calf Raise|Leg Press Calf Raise|Jump Rope"),"Stretching":L("Hamstring Stretch|Quad Stretch|Chest Stretch|Shoulder Stretch|Triceps Stretch|Hip Flexor Stretch|Cat-Cow|Child’s Pose|Calf Stretch"),"Cardio":L("Treadmill Run|Brisk Walk|Cycling|Elliptical|Rowing Machine|Stair Climber|Burpees|Battle Ropes"),"Warm-Up":L("Jumping Jacks|Arm Circles|High Knees|Butt Kicks|Leg Swings|Torso Twists|Bodyweight Squat|Inchworm")};
 const CATS=Object.keys(LIB),EM={"Stretching":"🧘","Cardio":"🏃","Warm-Up":"🤸"};
 // [name, category, cx, cy, rx, ry, mirrored]
-const M={f:[["Deltoids","Shoulders",66,80,13,11,1],["Pectorals","Chest",87,95,15,12,1],["Biceps","Biceps",55,118,8,17,1],["Forearms","Forearm",51,152,7,19,1],["Abs","ABS",100,132,13,28,0],["Quadriceps","Legs & Hips",85,225,14,40,1],["Calves","Calf",84,305,9,28,1]],
-b:[["Deltoids","Shoulders",66,80,13,11,1],["Trapezius","Back",100,88,20,17,0],["Lats","Back",83,128,13,22,1],["Triceps","Triceps",55,118,8,17,1],["Forearms","Forearm",51,152,7,19,1],["Glutes","Legs & Hips",88,190,15,15,1],["Hamstrings","Legs & Hips",85,240,14,32,1],["Calves","Calf",84,305,9,28,1]]};
+const M={f:[["Deltoids","Shoulders",53,76,12,13,1],["Pectorals","Chest",78,82,17,13,1],["Biceps","Biceps",45,100,8,14,1],["Forearms","Forearm",36,145,9,24,1],["Abs","ABS",100,118,14,24,0],["Quadriceps","Legs & Hips",76,205,17,38,1],["Calves","Calf",70,272,10,26,1]],
+b:[["Deltoids","Shoulders",455,350,55,55,1],["Trapezius","Back",700,340,100,110,0],["Lats","Back",590,520,85,110,1],["Triceps","Triceps",400,460,95,65,1],["Forearms","Forearm",240,570,85,50,1],["Glutes","Legs & Hips",630,810,75,85,1],["Hamstrings","Legs & Hips",600,1030,70,120,1],["Calves","Calf",580,1350,70,85,1]]};
+const BV={f:{w:200,h:335,src:"photos/front.jpg",bg:"#232323"},b:{w:1400,h:1680,src:"photos/back.jpg",bg:"#2d2d2d"}};
 
 function body(v,hl,sel,th){
-  let s=`<svg viewBox="0 0 200 350"><circle cx="100" cy="34" r="15" class="sil"/><rect x="90" y="46" width="20" height="22" class="sil"/><rect x="68" y="62" width="64" height="112" rx="14" class="sil"/><rect x="44" y="68" width="18" height="112" rx="9" class="sil"/><rect x="138" y="68" width="18" height="112" rx="9" class="sil"/><rect x="70" y="168" width="28" height="172" rx="13" class="sil"/><rect x="102" y="168" width="28" height="172" rx="13" class="sil"/>`;
-  M[v].forEach((m,i)=>(m[6]?[m[2],200-m[2]]:[m[2]]).forEach(x=>s+=`<ellipse ${th?"":`data-m="${v}${i}"`} cx="${x}" cy="${m[3]}" rx="${m[4]}" ry="${m[5]}" class="ms ${hl===m[1]?"hl":""} ${sel===v+i?"sel":""}"/>`));
+  const d=BV[v];
+  let s=`<svg viewBox="0 0 ${d.w} ${d.h}" style="background:${d.bg}"><image href="${d.src}" width="${d.w}" height="${d.h}"/>`;
+  M[v].forEach((m,i)=>(m[6]?[m[2],d.w-m[2]]:[m[2]]).forEach(x=>s+=`<ellipse ${th?"":`data-m="${v}${i}"`} cx="${x}" cy="${m[3]}" rx="${m[4]}" ry="${m[5]}" class="ms ${hl===m[1]?"hl":""} ${sel===v+i?"sel":""}"/>`));
   return s+"</svg>";
+}
+const DEF={mq:"বাংলাদেশের সবচেয়ে আপডেট অ্যাপস, যেখানে সকল ব্যায়াম একসাথে।",sl:"No pain, No gain",wa:"+880 1952-639123",adm:2000,mon:700,p:[3000,5000,8000]};
+const PK0=[{m:3,n:"3 Month Package",bn:"৩ মাসের প্যাকেজ"},{m:6,n:"6 Month Package",bn:"৬ মাসের প্যাকেজ"},{m:12,n:"1 Year Package",bn:"১ বছরের প্যাকেজ"}];
+let CF=DEF,ADM,MON,WA,WAT,PKG;
+function applyCfg(){CF={...DEF,...(S.cfg||{})};ADM=+CF.adm;MON=+CF.mon;WAT=CF.wa;WA=String(CF.wa).replace(/\D/g,"");PKG=PK0.map((x,i)=>({...x,price:+CF.p[i]}));const e=$(".mq span");if(e)e.textContent=CF.mq}
+applyCfg();
+const fm=n=>"৳"+n.toLocaleString("en-US");
+function vPack(){
+  const u=me&&me.role!=="guest"?me:null,wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  let h=`<div class="gal"><img src="photos/hero.jpg" alt=""><img src="photos/photo1.jpg" alt=""></div><h1>Membership Packages</h1><p>Normal fee: ${fm(ADM)} admission (one time) + ${fm(MON)} every month.</p>`;
+  PKG.forEach(p=>{
+    const reg=ADM+MON*p.m,tot=p.price,off=reg-tot;
+    const msg=`আসসালামু আলাইকুম,\nআমি ${GY}-এর "${p.n}" (${p.bn}) নিতে চাই।\n\nসাধারণ মূল্য: ${fm(reg)} (ভর্তি ${fm(ADM)} + ${fm(MON)} × ${p.m} মাস)\n`+(off>0?`ছাড়: -${fm(off)}\n`:"")+`প্যাকেজ মূল্য: ${fm(tot)}\n`+(u?`\nনাম: ${nm(u)}\nMember ID: ${u.mid||""}\n`:"")+`\nঅনুগ্রহ করে বিস্তারিত জানান।`;
+    h+=`<div class="card pk">${off>0?`<span class="tag">Save ${fm(off)}</span>`:""}<h2>${p.n}</h2><span class="mu">${p.bn}</span><div class="tot">${off>0?`<s>${fm(reg)}</s> `:""}${fm(tot)}</div>
+    <div class="ln"><span>Regular: admission ${fm(ADM)} + ${fm(MON)} × ${p.m}</span><b>${fm(reg)}</b></div>`+(off>0?`<div class="ln"><span>Discount</span><b>-${fm(off)}</b></div>`:"")+`
+    <div class="ln"><span>Package price</span><b>${fm(tot)}</b></div>
+    <a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">💬 Book on WhatsApp</a></div>`;
+  });
+  return h+`<div class="card"><b>Have a question?</b><p class="mu">Call or message us: <a href="tel:+${WA}">${esc(WAT)}</a></p><a class="btn" href="${wa("আসসালামু আলাইকুম, "+GY+" সম্পর্কে জানতে চাই।")}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>`;
+}
+function vAdmin(){
+  return `<h1>Admin Panel</h1><p class="mu">Edit the site here. Changes save on this device. To make them live for everyone, send the message at the bottom to Claude.</p>${N.pe?`<div class="card"><b>${esc(N.pe)}</b></div>`:""}
+  <div class="card"><h2>Top banner</h2><label class="mu">Moving text</label><input id="ad_mq" value="${esc(CF.mq)}"><label class="mu">Highlighted slogan</label><input id="ad_sl" value="${esc(CF.sl)}"></div>
+  <div class="card"><h2>Fees and contact</h2><div class="row"><div><label class="mu">Admission fee (৳)</label><input id="ad_adm" type="number" min="0" value="${CF.adm}"></div><div><label class="mu">Monthly fee (৳)</label><input id="ad_mon" type="number" min="0" value="${CF.mon}"></div></div><label class="mu">WhatsApp number</label><input id="ad_wa" inputmode="tel" value="${esc(CF.wa)}"></div>
+  <div class="card"><h2>Package prices (৳)</h2>${PK0.map((x,i)=>`<label class="mu">${x.n}</label><input id="ad_p${i}" type="number" min="0" value="${CF.p[i]}">`).join("")}</div>
+  <button class="btn" data-a="adsave">Save changes</button><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="adreset">Reset to defaults</button>
+  <div class="card"><h2>Tell Claude what to change</h2><p class="mu">Write anything: colors, text, a new page, a fix.</p><textarea id="ad_note" placeholder="e.g. Make the buttons blue and add a trainers page">${esc(N.note||"")}</textarea><button class="btn" data-a="adcopy">Prepare message for Claude</button>${N.out?`<textarea id="ad_out" readonly>${esc(N.out)}</textarea><p class="mu">Press and hold the text, choose Copy, then paste it in your chat with Claude.</p>`:""}</div>`;
 }
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 let DB={};
@@ -187,11 +277,11 @@ function vProf(){
 function theme(){document.documentElement.dataset.theme=S.theme==="default"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):S.theme}
 function render(){
   theme();me=ME();const a=$("#app"),sc=($("#app .modal .card")||{}).scrollTop||0;
-  if(!me){a.innerHTML=`<main><div class="hero"><h1>GYMAP</h1><p><i>“A smart routine leads to a perfect body”</i></p><button class="btn" data-a="gs">Continue without an account</button><div class="row"><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="al">Login</button><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="as">Sign Up</button></div></div></main>`;return}
+  if(!me){a.innerHTML=`<main><div class="hero"><h1>GYMAP</h1><p><i>“A smart routine leads to a perfect body”</i></p><div class="slogan"><mark>${esc(CF.sl)}</mark></div><button class="btn" data-a="pk">View membership packages</button><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="gs">Continue without an account</button><div class="row"><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="al">Login</button><button class="btn red" style="color:var(--tx);border-color:var(--bd)" data-a="as">Sign Up</button></div></div></main>`;return}
   if(N.rt&&!S.routines.some(x=>x.id===N.rt))N.rt=null;
-  const v=N.tab==="i"?vInfo():N.tab==="p"?vProf():me.role==="coach"&&!N.mem?vMembers():N.rt?vRoutine():vRoutines();
-  const T=[["m",me.role==="coach"?"Management":"My Routines","👥"],["i",me.role==="coach"?"Exercise Library":"My Exercises","🏋️"],["p","Profile","👤"]];
-  a.innerHTML=`<div class="hd">${esc(me.gym||"GYMAP")}</div><main>${v}<p class="cen"><small>Exercise data by <a href="https://repdb.co" target="_blank" rel="noopener">RepDB (repdb.co)</a></small></p></main><nav>${T.map(t=>`<button class="${N.tab===t[0]?"on":""}" data-a="tab" data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join("")}</nav>${sheet()}`;const c2=$("#app .modal .card");if(c2)c2.scrollTop=sc;
+  const v=N.tab==="a"&&me.role==="coach"?vAdmin():N.tab==="k"?vPack():N.tab==="i"?vInfo():N.tab==="p"?vProf():me.role==="coach"&&!N.mem?vMembers():N.rt?vRoutine():vRoutines();
+  const T=[["m",me.role==="coach"?"Management":"My Routines","👥"],["i",me.role==="coach"?"Exercise Library":"My Exercises","🏋️"],["k","Packages","🏷️"],["p","Profile","👤"]];if(me.role==="coach")T.splice(3,0,["a","Admin","⚙️"]);
+  a.innerHTML=`<div class="hd">${esc(me.gym||"GYMAP")}</div><div class="slogan"><mark>${esc(CF.sl)}</mark></div><main>${v}<p class="cen"><small>Exercise data by <a href="https://repdb.co" target="_blank" rel="noopener">RepDB (repdb.co)</a></small></p></main><nav>${T.map(t=>`<button class="${N.tab===t[0]?"on":""}" data-a="tab" data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join("")}</nav>${sheet()}`;const c2=$("#app .modal .card");if(c2)c2.scrollTop=sc;
 }
 document.addEventListener("click",e=>{
   const eye=e.target.closest("[data-eye]");
@@ -204,6 +294,13 @@ document.addEventListener("click",e=>{
     case "al":return auth("l");
     case "as":return auth("s");
     case "gs":S.me="guest";save();break;
+    case "adsave":{if(me.role!=="coach")return;const g=i=>$("#"+i).value.trim(),ids=["ad_adm","ad_mon","ad_p0","ad_p1","ad_p2"];
+      const mq=g("ad_mq"),sl=g("ad_sl"),wa=g("ad_wa"),nums=ids.map(i=>g(i)===""?NaN:+g(i));N.note=$("#ad_note").value;
+      if(!mq||!sl||wa.replace(/\D/g,"").length<10||nums.some(x=>!(x>=0)))N.pe="Check the fields: text cannot be empty, WhatsApp needs a full number, fees must be numbers.";
+      else{S.cfg={mq,sl,wa,adm:nums[0],mon:nums[1],p:nums.slice(2)};save();applyCfg();N.pe="Saved ✓";}break}
+    case "adreset":if(me.role!=="coach")return;delete S.cfg;save();applyCfg();N.pe="Reset to defaults.";break;
+    case "adcopy":{if(me.role!=="coach")return;N.note=$("#ad_note").value.trim();N.out="SilverGym change request\n\n"+(N.note||"(no note)")+"\n\nCurrent settings:\n"+JSON.stringify(CF,null,1);try{navigator.clipboard.writeText(N.out)}catch(e){}N.pe="Message ready ✓";break}
+    case "pk":S.me="guest";N.tab="k";save();break;
     case "tab":N.tab=v;N.sel=null;break;
     case "home":N.tab="m";break;
     case "mem":N.mem=v;N.rt=null;break;
@@ -242,6 +339,17 @@ document.addEventListener("change",e=>{
   const f=e.target.files&&e.target.files[0],n=e.target.dataset&&e.target.dataset.up;if(!f||!n)return;const fr=new FileReader;fr.onload=()=>{const im=new Image;im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,400/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.img[n]=c.toDataURL("image/jpeg",.7);save();render()};im.src=fr.result};fr.readAsDataURL(f)});
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
 let am="l";
+async function pb(p,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:200000,hash:"SHA-256"},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function ownerLogin(p,er){
+  try{
+    if(!OWNER_H||OWNER_H.indexOf(":")<0)return er.textContent="Owner password is not configured yet.";
+    const [salt,h]=OWNER_H.split(":");
+    if(await pb(p,salt)!==h)return er.textContent="Wrong username or password.";
+    let o=S.users.find(u=>u.id==="owner");
+    if(!o){o={id:"owner",mid:mid(),recovery:"",first:"Owner",last:"",un:OWNER_UN,role:"coach",gym:GY};S.users.push(o)}
+    S.me="owner";N.tab="m";N.mem=N.rt=null;save();$("#au").classList.remove("on");render();
+  }catch(e){er.textContent="Login failed in this browser (needs https)."}
+}
 function auth(m){am=m;$("#ro").options[1].disabled=S.users.filter(u=>u.role==="coach").length>=MAXC;$("#au").classList.add("on");$("#er").textContent="";$("#su").style.display=m==="s"?"block":"none";$("#loginFields").style.display=m==="f"?"none":"block";$("#forgotFields").style.display=m==="f"?"block":"none";$("#tl").className=m==="l"?"on":"";$("#ts").className=m==="s"?"on":"";$("#go").textContent=m==="l"?"Login":m==="s"?"Sign Up":"Reset Password";}
 $("#tl").onclick=()=>auth("l");$("#ts").onclick=()=>auth("s");$("#forgotLink").onclick=()=>auth("f");$("#cl").onclick=()=>$("#au").classList.remove("on");
 $("#go").onclick=()=>{
@@ -256,17 +364,20 @@ $("#go").onclick=()=>{
   if(am==="s"){
     const f=$("#fn").value.trim(),l=$("#ln").value.trim();
     if(!f||!/^[a-z0-9._]{3,20}$/.test(em)||p.length<4||$("#rc").value.trim().length<4)return er.textContent="Enter first name, a valid username, a 4+ character password and a recovery code (4+ characters).";
-    if($("#ro").value==="coach"&&S.users.filter(u=>u.role==="coach").length>=MAXC)return er.textContent="Coach limit reached ("+MAXC+" coaches max).";
-    if(S.users.some(u=>(u.un||u.email)===em))return er.textContent="Username already taken.";
-    S.users.push({id:uid(),mid:mid(),recovery:$("#rc").value.trim(),first:f,last:l,un:em,pass:p,role:$("#ro").value,gym:$("#gm").value});
+    if(false&&S.users.filter(u=>u.role==="coach").length>=MAXC)return er.textContent="Coach limit reached ("+MAXC+" coaches max).";
+    if(em===OWNER_UN||S.users.some(u=>(u.un||u.email)===em))return er.textContent="Username already taken.";
+    S.users.push({id:uid(),mid:mid(),recovery:$("#rc").value.trim(),first:f,last:l,un:em,pass:p,role:"member",gym:$("#gm").value});
   }
-  const u=S.users.find(u=>(u.un||u.email)===em&&u.pass===p);
+  if(em===OWNER_UN){ownerLogin(p,er);return;}
+  const u=S.users.find(u=>(u.un||u.email)===em&&u.pass===p&&u.role!=="coach");
   if(!u)return er.textContent="Wrong username or password.";
   S.me=u.id;N.tab="m";N.mem=N.rt=null;save();$("#au").classList.remove("on");render();
 };
 try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",theme)}catch(e){}
 const ld=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());
 ld("exercises.json").catch(()=>(BASE="https://exercise-dataset.com/",ld(BASE+"exercises.json"))).then(d=>{const nl={};CATS.forEach(c=>nl[c]=[]);d.exercises.forEach(x=>{const cats=catOf(x);if(!cats||!cats.length)return;const f=x.images&&x.images.flat;DB[x.name_en]={img:f&&(f.peak||f.main||f.start),st:x.instructions_en||[],tips:x.tips_en||[],primary:x.primary_muscles||[],secondary:x.secondary_muscles||[],equipment:x.equipment||x.equipment_required||"",difficulty:x.difficulty||"",description:x.description_en||""};cats.forEach(c=>{if(nl[c]&&!nl[c].includes(x.name_en))nl[c].push(x.name_en)});});CATS.forEach(c=>{if(nl[c].length)LIB[c]=nl[c]});render()}).catch(()=>{});
+const ckf=()=>{const d=new Date();$("#ck").innerHTML="<b>"+d.toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})+"</b>"+d.toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"})};
+ckf();setInterval(ckf,30000);
 render();
 </script>
 </body>
